@@ -1,0 +1,11 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.selected-drug-row {
+  background-color: rgba(25, 118, 210, 0.12);
+}

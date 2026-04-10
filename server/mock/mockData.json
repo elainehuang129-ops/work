@@ -1,0 +1,56 @@
+{
+  "Metformin": [
+    {
+      "disease": "Type 2 diabetes mellitus",
+      "icd10": "E11.9",
+      "confidence": 0.95,
+      "evidenceSource": "Clinical guidelines",
+      "level": 1,
+      "evidenceText": "Metformin is recommended as first-line therapy for glycemic control in type 2 diabetes."
+    },
+    {
+      "disease": "Polycystic ovary syndrome",
+      "icd10": "E28.2",
+      "confidence": 0.67,
+      "evidenceSource": "Meta-analysis",
+      "level": 2,
+      "evidenceText": "Evidence indicates metformin may improve insulin resistance and ovulatory function in PCOS."
+    }
+  ],
+  "Atorvastatin": [
+    {
+      "disease": "Hyperlipidemia",
+      "icd10": "E78.5",
+      "confidence": 0.93,
+      "evidenceSource": "FDA label",
+      "level": 1,
+      "evidenceText": "Atorvastatin is indicated to reduce elevated total cholesterol and LDL-C in hyperlipidemia."
+    },
+    {
+      "disease": "Atherosclerotic cardiovascular disease prevention",
+      "icd10": "I25.10",
+      "confidence": 0.78,
+      "evidenceSource": "Randomized trial",
+      "level": 2,
+      "evidenceText": "Statin therapy is associated with reduced cardiovascular events in high-risk populations."
+    }
+  ],
+  "Losartan": [
+    {
+      "disease": "Essential hypertension",
+      "icd10": "I10",
+      "confidence": 0.92,
+      "evidenceSource": "Treatment guideline",
+      "level": 1,
+      "evidenceText": "Losartan is approved for treatment of hypertension and blood pressure lowering."
+    },
+    {
+      "disease": "Diabetic nephropathy",
+      "icd10": "E11.21",
+      "confidence": 0.82,
+      "evidenceSource": "Cohort study",
+      "level": 2,
+      "evidenceText": "ARB treatment including losartan slows progression of diabetic kidney disease."
+    }
+  ]
+}
