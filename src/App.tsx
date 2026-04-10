@@ -1,11 +1,15 @@
 import {
+  Alert,
   AppBar,
+  Backdrop,
   Box,
   Button,
+  CircularProgress,
   Container,
   CssBaseline,
   FormControlLabel,
   Paper,
+  Snackbar,
   Stack,
   Switch,
   Toolbar,
@@ -15,14 +19,7 @@ import {
 } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
-import {
-  BarElement,
-  CategoryScale,
-  Chart as ChartJS,
-  Legend,
-  LinearScale,
-  Tooltip
-} from 'chart.js';
+import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from 'chart.js';
 import TableView from './components/TableView';
 import DetailPanel from './components/DetailPanel';
 import { DrugResult } from './types';
@@ -36,6 +33,8 @@ const App = () => {
   const [filterDisease, setFilterDisease] = useState('');
   const [filterIcd10, setFilterIcd10] = useState('');
   const [minConfidence, setMinConfidence] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const theme = useMemo(() => createTheme({ palette: { mode } }), [mode]);
   const selected = results.find((item) => item.drug === selectedDrug) ?? null;
@@ -53,26 +52,33 @@ const App = () => {
   };
 
   const uploadFile = async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const uploadRes = await fetch('/api/upload', { method: 'POST', body: formData });
-    if (!uploadRes.ok) {
-      throw new Error('Upload failed');
+    setLoading(true);
+    setError('');
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const uploadRes = await fetch('/api/upload', { method: 'POST', body: formData });
+      if (!uploadRes.ok) throw new Error('上传失败，请检查文件格式。');
+
+      const uploadJson: { drugs: string[] } = await uploadRes.json();
+      const all = await Promise.all(
+        uploadJson.drugs.map(async (drug) => {
+          const resultRes = await fetch(`/api/results?drug=${encodeURIComponent(drug)}`);
+          if (!resultRes.ok) throw new Error(`药品查询失败: ${drug}`);
+          return (await resultRes.json()) as DrugResult;
+        })
+      );
+      setResults(all);
+      setSelectedDrug(all[0]?.drug ?? null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '发生未知错误。');
+    } finally {
+      setLoading(false);
     }
-    const uploadJson: { drugs: string[] } = await uploadRes.json();
-    const all = await Promise.all(
-      uploadJson.drugs.map(async (drug) => {
-        const resultRes = await fetch(`/api/results?drug=${encodeURIComponent(drug)}`);
-        return (await resultRes.json()) as DrugResult;
-      })
-    );
-    setResults(all);
-    setSelectedDrug(all[0]?.drug ?? null);
   };
 
-  const handleExport = async (format: 'csv' | 'xlsx') => {
-    const href = `/api/export?format=${format}`;
-    window.open(href, '_blank');
+  const handleExport = (format: 'csv' | 'xlsx') => {
+    window.open(`/api/export?format=${format}`, '_blank');
   };
 
   return (
@@ -91,7 +97,7 @@ const App = () => {
       <Container sx={{ py: 3 }} maxWidth="xl">
         <Paper sx={{ p: 2, mb: 2 }}>
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-            <Button variant="contained" component="label">
+            <Button variant="contained" component="label" disabled={loading}>
               Upload Excel/CSV
               <input
                 hidden
@@ -103,10 +109,10 @@ const App = () => {
                 }}
               />
             </Button>
-            <Button variant="outlined" onClick={() => handleExport('csv')}>
+            <Button variant="outlined" onClick={() => handleExport('csv')} disabled={!results.length}>
               Export CSV
             </Button>
-            <Button variant="outlined" onClick={() => handleExport('xlsx')}>
+            <Button variant="outlined" onClick={() => handleExport('xlsx')} disabled={!results.length}>
               Export Excel
             </Button>
           </Stack>
@@ -144,6 +150,19 @@ const App = () => {
       </Container>
 
       <DetailPanel data={selected} open={Boolean(selected)} onClose={() => setSelectedDrug(null)} />
+
+      <Backdrop open={loading} sx={{ color: '#fff', zIndex: (t) => t.zIndex.drawer + 1 }}>
+        <Stack spacing={2} alignItems="center">
+          <CircularProgress color="inherit" />
+          <Typography>正在搜索药品知识库并推断疾病...</Typography>
+        </Stack>
+      </Backdrop>
+
+      <Snackbar open={Boolean(error)} autoHideDuration={4000} onClose={() => setError('')}>
+        <Alert severity="error" variant="filled" onClose={() => setError('')}>
+          {error}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 };
