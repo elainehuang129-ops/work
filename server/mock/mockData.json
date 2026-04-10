@@ -1,0 +1,18 @@
+{
+  "示例药品": [
+    {
+      "disease_name": "阿尔茨海默病",
+      "icd10": "G30",
+      "confidence": 0.95,
+      "source": "layer1_localDB",
+      "evidence": "用于阿尔茨海默病患者认知症状改善。"
+    },
+    {
+      "disease_name": "2型糖尿病",
+      "icd10": "E11.9",
+      "confidence": 0.9,
+      "source": "layer1_localDB",
+      "evidence": "用于2型糖尿病血糖控制。"
+    }
+  ]
+}

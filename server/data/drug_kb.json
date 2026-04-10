@@ -1,0 +1,104 @@
+{
+  "donepezil": {
+    "aliases": ["多奈哌齐", "安理申", "donepezil", "aricept"],
+    "indications": [
+      {
+        "disease_name": "阿尔茨海默病",
+        "icd10": "G30",
+        "confidence": 0.96,
+        "source": "layer1_localDB",
+        "evidence": "用于轻度、中度及重度阿尔茨海默病相关痴呆的症状治疗。",
+        "level": 1
+      }
+    ]
+  },
+  "memantine": {
+    "aliases": ["美金刚", "memantine", "易倍申"],
+    "indications": [
+      {
+        "disease_name": "阿尔茨海默病",
+        "icd10": "G30",
+        "confidence": 0.93,
+        "source": "layer1_localDB",
+        "evidence": "用于中重度阿尔茨海默病患者的治疗。",
+        "level": 1
+      }
+    ]
+  },
+  "metformin": {
+    "aliases": ["二甲双胍", "metformin", "格华止"],
+    "indications": [
+      {
+        "disease_name": "2型糖尿病",
+        "icd10": "E11.9",
+        "confidence": 0.95,
+        "source": "layer1_localDB",
+        "evidence": "用于改善2型糖尿病患者血糖控制。",
+        "level": 1
+      },
+      {
+        "disease_name": "多囊卵巢综合征",
+        "icd10": "E28.2",
+        "confidence": 0.72,
+        "source": "layer1_localDB",
+        "evidence": "临床实践中可用于改善胰岛素抵抗相关表现。",
+        "level": 2
+      }
+    ]
+  },
+  "atorvastatin": {
+    "aliases": ["阿托伐他汀", "atorvastatin", "立普妥"],
+    "indications": [
+      {
+        "disease_name": "高脂血症",
+        "icd10": "E78.5",
+        "confidence": 0.94,
+        "source": "layer1_localDB",
+        "evidence": "用于原发性高胆固醇血症和混合型高脂血症。",
+        "level": 1
+      }
+    ]
+  },
+  "losartan": {
+    "aliases": ["氯沙坦", "losartan", "科素亚"],
+    "indications": [
+      {
+        "disease_name": "原发性高血压",
+        "icd10": "I10",
+        "confidence": 0.92,
+        "source": "layer1_localDB",
+        "evidence": "用于治疗高血压。",
+        "level": 1
+      },
+      {
+        "disease_name": "糖尿病肾病",
+        "icd10": "E11.21",
+        "confidence": 0.81,
+        "source": "layer1_localDB",
+        "evidence": "用于延缓2型糖尿病伴蛋白尿患者肾病进展。",
+        "level": 2
+      }
+    ]
+  },
+  "aspirin": {
+    "aliases": ["阿司匹林", "aspirin", "拜阿司匹灵"],
+    "indications": [
+      {
+        "disease_name": "急性心肌梗死",
+        "icd10": "I21",
+        "confidence": 0.9,
+        "source": "layer1_localDB",
+        "evidence": "用于疑似急性心肌梗死的早期抗血小板治疗。",
+        "level": 1
+      },
+      {
+        "disease_name": "缺血性脑卒中",
+        "icd10": "I63",
+        "confidence": 0.85,
+        "source": "layer1_localDB",
+        "evidence": "用于缺血性脑卒中二级预防。",
+        "level": 1
+      }
+    ]
+  }
+}
